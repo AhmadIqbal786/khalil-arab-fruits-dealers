@@ -1,21 +1,24 @@
 /* ==========================================================
-   Bajaur Fresh Fruits — script.js
+   Khalil & Arab Fruits Dealers — script.js
    ----------------------------------------------------------
    ★ BUSINESS DETAILS — SIRF YAHAN BADLEIN ★
-   Owner ke asal number / tafseel milte hi neeche wali
-   values change kar dein, poori website khud update ho
-   jayegi (har WhatsApp button, call button aur pata).
+   Neeche wali values change kar dein, poori website khud
+   update ho jayegi (har WhatsApp button, call button, pata).
    ========================================================== */
 const CONFIG = {
-  businessName: "Bajaur Fresh Fruits",
-  tagline: "Bajaur Mandi se seedha taza phal",
+  businessName: "Khalil & Arab Fruits Dealers",
+  tagline: "Merwas Mandi, Mardan se seedha taza phal",
 
-  // ⚠ PLACEHOLDER NUMBER — owner ka asal WhatsApp number yahan dalein
-  // Format: country code ke sath, bina "+" aur spaces ke (e.g. 923001234567)
-  whatsappNumber: "923000000000",
-  phoneDisplay: "+92 300 0000000", // ← PLACEHOLDER, asal number se badlein
+  // Khalil Ahmad (Owner) — primary WhatsApp / call
+  // Format: country code ke sath, bina "+" aur spaces ke
+  whatsappNumber: "923275654925",
+  phoneDisplay: "+92 327 5654925",
 
-  location: "Bajaur Mandi, Khar, Bajaur, Khyber Pakhtunkhwa",
+  // Arab Khan (Owner) — doosra number
+  whatsappNumber2: "923038263129",
+  phoneDisplay2: "+92 303 8263129",
+
+  location: "Merwas Mandi, Charsadda Road, Mardan, Khyber Pakhtunkhwa",
   timing: "Rozana: Subah 6 bajay — Raat 9 bajay",
 };
 /* ================= CONFIG KHATAM ========================= */
@@ -23,24 +26,33 @@ const CONFIG = {
 (function () {
   "use strict";
 
-  /* --- WhatsApp links: har [data-wa] button ko config se link banao --- */
-  function waLink(text) {
-    var base = "https://wa.me/" + CONFIG.whatsappNumber;
+  /* --- WhatsApp links: [data-wa] = Khalil, [data-wa2] = Arab Khan --- */
+  function waLink(number, text) {
+    var base = "https://wa.me/" + number;
     return text ? base + "?text=" + encodeURIComponent(text) : base;
   }
 
   document.querySelectorAll("[data-wa]").forEach(function (el) {
-    el.setAttribute("href", waLink(el.getAttribute("data-wa-text") || ""));
+    el.setAttribute("href", waLink(CONFIG.whatsappNumber, el.getAttribute("data-wa-text") || ""));
+  });
+  document.querySelectorAll("[data-wa2]").forEach(function (el) {
+    el.setAttribute("href", waLink(CONFIG.whatsappNumber2, el.getAttribute("data-wa-text") || ""));
   });
 
   /* --- Call buttons --- */
   document.querySelectorAll("[data-tel]").forEach(function (el) {
     el.setAttribute("href", "tel:+" + CONFIG.whatsappNumber);
   });
+  document.querySelectorAll("[data-tel2]").forEach(function (el) {
+    el.setAttribute("href", "tel:+" + CONFIG.whatsappNumber2);
+  });
 
-  /* --- Phone number / location / timing text bhar dein --- */
+  /* --- Phone / location / timing text bhar dein --- */
   document.querySelectorAll("[data-phone-display]").forEach(function (el) {
     el.textContent = CONFIG.phoneDisplay;
+  });
+  document.querySelectorAll("[data-phone-display-2]").forEach(function (el) {
+    el.textContent = CONFIG.phoneDisplay2;
   });
   document.querySelectorAll("[data-location]").forEach(function (el) {
     el.textContent = CONFIG.location;

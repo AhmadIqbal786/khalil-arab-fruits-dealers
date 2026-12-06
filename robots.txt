@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmadiqbal786.github.io/khalil-arab-fruits-dealers/sitemap.xml
