@@ -7,7 +7,7 @@
    ========================================================== */
 const CONFIG = {
   businessName: "Khalil & Arab Fruits Dealers",
-  tagline: "Merwas Mandi, Mardan se seedha taza phal",
+  tagline: "Bajaur Mandi, Khar se seedha taza phal",
 
   // Khalil Ahmad (Owner) — primary WhatsApp / call
   // Format: country code ke sath, bina "+" aur spaces ke
@@ -18,7 +18,7 @@ const CONFIG = {
   whatsappNumber2: "923038263129",
   phoneDisplay2: "+92 303 8263129",
 
-  location: "Merwas Mandi, Charsadda Road, Mardan, Khyber Pakhtunkhwa",
+  location: "Bajaur Mandi, Khar, Bajaur, Khyber Pakhtunkhwa",
   timing: "Rozana: Subah 6 bajay — Raat 9 bajay",
 };
 /* ================= CONFIG KHATAM ========================= */
